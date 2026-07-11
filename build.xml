@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Hospital_Management" default="run" basedir=".">
+    <description>Build script for Hospital_Management</description>
+
+    <property file="nbproject/project.properties"/>
+
+    <path id="project.classpath">
+        <pathelement path="${javac.classpath}"/>
+        <fileset dir="lib" includes="**/*.jar"/>
+    </path>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="init">
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <!-- BOM cleanup: jangan dijalankan tiap compile (PowerShell + rewrite semua .java = lambat).
+         Jalankan manual bila NetBeans error encoding/BOM:  ant strip-bom -->
+    <target name="strip-bom" depends="init">
+        <exec executable="powershell" failonerror="false">
+            <arg value="-NoProfile"/>
+            <arg value="-ExecutionPolicy"/>
+            <arg value="Bypass"/>
+            <arg value="-Command"/>
+            <arg value="$enc = New-Object System.Text.UTF8Encoding($false); Get-ChildItem -Path '${basedir}\${src.dir}' -Recurse -Filter *.java | ForEach-Object { $c = [System.IO.File]::ReadAllText($_.FullName); [System.IO.File]::WriteAllText($_.FullName, $c, $enc) }"/>
+        </exec>
+    </target>
+
+    <target name="compile" depends="init">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" includeantruntime="false"
+               source="${javac.source}" target="${javac.target}" encoding="${source.encoding}">
+            <classpath refid="project.classpath"/>
+        </javac>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.dir}" excludes="**/*.java"/>
+        </copy>
+    </target>
+
+    <target name="jar" depends="compile">
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- JasperReports JAR eksternal + lib/**/*.jar (mis. lib/jasper-runtime) -->
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true">
+            <classpath>
+                <path refid="project.classpath"/>
+                <pathelement location="${file.reference.jasperreports-6.21.5-.jar}"/>
+                <pathelement path="${build.classes.dir}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <!-- Jalankan dari folder dist/ (setelah NetBeans Clean and Build + salin JAR Jasper ke dist/lib bila perlu). -->
+    <target name="run-dist" depends="init" description="Jalankan aplikasi memakai dist/Hospital_Management.jar + dist/lib/*.jar">
+        <available file="${dist.jar}" property="dist.jar.ok"/>
+        <fail unless="dist.jar.ok" message="dist/Hospital_Management.jar tidak ada. Jalankan NetBeans Clean and Build, lalu coba lagi."/>
+        <path id="dist.run.cp">
+            <pathelement location="${dist.jar}"/>
+            <fileset dir="${dist.dir}/lib" erroronmissingdir="false" includes="**/*.jar"/>
+        </path>
+        <java classname="${main.class}" fork="true">
+            <classpath refid="dist.run.cp"/>
+        </java>
+    </target>
+
+    <!-- Bangun .exe memakai Launch4j CLI (hanya jika LAUNCH4J_HOME diset ke folder instal Launch4j). -->
+    <property environment="env"/>
+    <target name="build-exe" description="Set LAUNCH4J_HOME lalu ant build-exe (memanggil launch4jc.exe)">
+        <fail message="Set environment variable LAUNCH4J_HOME ke folder instal Launch4j (berisi launch4jc.exe).">
+            <condition>
+                <or>
+                    <not><isset property="env.LAUNCH4J_HOME"/></not>
+                    <equals arg1="${env.LAUNCH4J_HOME}" arg2=""/>
+                </or>
+            </condition>
+        </fail>
+        <exec executable="${env.LAUNCH4J_HOME}/launch4jc.exe" failonerror="true" dir="${basedir}">
+            <arg file="${basedir}/launch4j/Hospital_SIMRS.l4j.xml"/>
+        </exec>
+    </target>
+</project>
