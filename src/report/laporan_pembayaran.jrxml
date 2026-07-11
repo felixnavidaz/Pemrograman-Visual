@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_pembayaran" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="794" leftMargin="24" rightMargin="24" topMargin="22" bottomMargin="22" uuid="d3333333-3333-3333-3333-333333333331" whenNoDataType="NoDataSection">
+    <property name="net.sf.jasperreports.awt.ignore.missing.font" value="true"/>
+    <property name="net.sf.jasperreports.export.pdf.size.page.to.content" value="false"/>
+    <style name="hdrFill" mode="Opaque" backcolor="#00577A" forecolor="#FFFFFF" fontName="SansSerif" fontSize="7" isBold="true"/>
+    <style name="cell" forecolor="#212529" fontName="SansSerif" fontSize="7"/>
+    <queryString><![CDATA[SELECT b.id_pembayaran, b.id_kunjungan, b.id_pasien, p.nama_pasien, b.kode_obat, b.nama_obat, b.jenis_obat, b.harga, b.jumlah, b.total FROM tb_pembayaran b JOIN tb_pasien p ON p.id_pasien = b.id_pasien ORDER BY b.id_pembayaran]]></queryString>
+    <field name="id_pembayaran" class="java.lang.String"/>
+    <field name="id_kunjungan" class="java.lang.String"/>
+    <field name="id_pasien" class="java.lang.String"/>
+    <field name="nama_pasien" class="java.lang.String"/>
+    <field name="kode_obat" class="java.lang.String"/>
+    <field name="nama_obat" class="java.lang.String"/>
+    <field name="jenis_obat" class="java.lang.String"/>
+    <field name="harga" class="java.lang.Integer"/>
+    <field name="jumlah" class="java.lang.Integer"/>
+    <field name="total" class="java.lang.Integer"/>
+    <title>
+        <band height="72" splitType="Stretch">
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="0" width="794" height="28" backcolor="#00577A" forecolor="#FFFFFF" uuid="d3333333-3333-3333-3333-333333333332"/>
+                <box><pen lineWidth="0.0"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="12" isBold="true"/></textElement>
+                <text><![CDATA[SISTEM INFORMASI MANAJEMEN RUMAH SAKIT]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="30" width="794" height="18" uuid="d3333333-3333-3333-3333-333333333333"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11" isBold="true"/></textElement>
+                <text><![CDATA[LAPORAN PEMBAYARAN / TAGIHAN OBAT]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="52" width="794" height="14" forecolor="#555555" uuid="d3333333-3333-3333-3333-333333333334"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement>
+                <textFieldExpression><![CDATA["Dicetak: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="22" splitType="Stretch">
+            <staticText><reportElement style="hdrFill" x="0" y="0" width="52" height="22" uuid="d3333333-3333-3333-3333-333333333335"/><textElement verticalAlignment="Middle"/><text><![CDATA[ID Byr]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="52" y="0" width="52" height="22" uuid="d3333333-3333-3333-3333-333333333336"/><textElement verticalAlignment="Middle"/><text><![CDATA[ID Kjgn]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="104" y="0" width="52" height="22" uuid="d3333333-3333-3333-3333-333333333337"/><textElement verticalAlignment="Middle"/><text><![CDATA[ID Ps]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="156" y="0" width="150" height="22" uuid="d3333333-3333-3333-3333-333333333338"/><textElement verticalAlignment="Middle"/><text><![CDATA[Nama Pasien]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="306" y="0" width="44" height="22" uuid="d3333333-3333-3333-3333-333333333339"/><textElement verticalAlignment="Middle"/><text><![CDATA[Kode]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="350" y="0" width="132" height="22" uuid="d3333333-3333-3333-3333-33333333333a"/><textElement verticalAlignment="Middle"/><text><![CDATA[Nama Obat]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="482" y="0" width="50" height="22" uuid="d3333333-3333-3333-3333-33333333333b"/><textElement verticalAlignment="Middle"/><text><![CDATA[Jenis]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="532" y="0" width="58" height="22" uuid="d3333333-3333-3333-3333-33333333333c"/><textElement verticalAlignment="Middle" textAlignment="Right"/><text><![CDATA[Harga]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="590" y="0" width="40" height="22" uuid="d3333333-3333-3333-3333-33333333333d"/><textElement verticalAlignment="Middle" textAlignment="Right"/><text><![CDATA[Jml]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="630" y="0" width="60" height="22" uuid="d3333333-3333-3333-3333-33333333333e"/><textElement verticalAlignment="Middle" textAlignment="Right"/><text><![CDATA[Total]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="690" y="0" width="104" height="22" uuid="d3333333-3333-3333-3333-33333333333f"/><textElement verticalAlignment="Middle"/><text><![CDATA[Keterangan]]></text></staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="18" splitType="Stretch">
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="0" y="0" width="52" height="18" uuid="d3333333-3333-3333-3333-333333333340"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{id_pembayaran}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="52" y="0" width="52" height="18" uuid="d3333333-3333-3333-3333-333333333341"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{id_kunjungan}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="104" y="0" width="52" height="18" uuid="d3333333-3333-3333-3333-333333333342"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{id_pasien}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement style="cell" x="156" y="0" width="150" height="18" uuid="d3333333-3333-3333-3333-333333333343"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{nama_pasien}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="306" y="0" width="44" height="18" uuid="d3333333-3333-3333-3333-333333333344"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{kode_obat}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement style="cell" x="350" y="0" width="132" height="18" uuid="d3333333-3333-3333-3333-333333333345"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{nama_obat}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="482" y="0" width="50" height="18" uuid="d3333333-3333-3333-3333-333333333346"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{jenis_obat}]]></textFieldExpression></textField>
+            <textField pattern="#,##0" isBlankWhenNull="true"><reportElement style="cell" x="532" y="0" width="58" height="18" uuid="d3333333-3333-3333-3333-333333333347"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{harga}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="590" y="0" width="40" height="18" uuid="d3333333-3333-3333-3333-333333333348"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{jumlah}]]></textFieldExpression></textField>
+            <textField pattern="#,##0" isBlankWhenNull="true"><reportElement style="cell" x="630" y="0" width="60" height="18" uuid="d3333333-3333-3333-3333-333333333349"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{total}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="690" y="0" width="104" height="18" uuid="d3333333-3333-3333-3333-33333333334a"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textElement verticalAlignment="Middle"/><textFieldExpression><![CDATA["Lunas / validasi kasir"]]></textFieldExpression></textField>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="26" splitType="Stretch">
+            <line><reportElement x="0" y="4" width="794" height="1" uuid="d3333333-3333-3333-3333-33333333334b"/><graphicElement><pen lineWidth="0.5" lineColor="#00577A"/></graphicElement></line>
+            <textField><reportElement x="0" y="8" width="397" height="14" forecolor="#555555" uuid="d3333333-3333-3333-3333-33333333334c"/><textElement verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement><textFieldExpression><![CDATA["Dokumen keuangan internal — silakan cocokkan dengan bukti setor"]]></textFieldExpression></textField>
+            <textField><reportElement x="397" y="8" width="397" height="14" forecolor="#555555" uuid="d3333333-3333-3333-3333-33333333334d"/><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement><textFieldExpression><![CDATA["Halaman " + String.valueOf($V{PAGE_NUMBER})]]></textFieldExpression></textField>
+        </band>
+    </pageFooter>
+    <summary>
+        <band height="124" splitType="Prevent">
+            <line><reportElement x="0" y="0" width="794" height="1" uuid="d3333333-3333-3333-3333-333333333357"/><graphicElement><pen lineWidth="0.4" lineColor="#00577A"/></graphicElement></line>
+            <staticText><reportElement x="0" y="20" width="397" height="14" uuid="d3333333-3333-3333-3333-33333333334e"/><textElement><font fontName="SansSerif" size="9" isBold="true"/></textElement><text><![CDATA[Mengetahui,]]></text></staticText>
+            <staticText><reportElement x="397" y="20" width="397" height="14" uuid="d3333333-3333-3333-3333-33333333334f"/><textElement><font fontName="SansSerif" size="9" isBold="true"/></textElement><text><![CDATA[Petugas,]]></text></staticText>
+            <staticText><reportElement x="0" y="36" width="397" height="22" uuid="d3333333-3333-3333-3333-333333333350"/><textElement textAlignment="Center" verticalAlignment="Top"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[Kepala Bagian Keuangan]]></text></staticText>
+            <staticText><reportElement x="397" y="36" width="397" height="22" uuid="d3333333-3333-3333-3333-333333333351"/><textElement textAlignment="Center" verticalAlignment="Top"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[Petugas kasir SIMRS]]></text></staticText>
+            <line><reportElement x="49" y="98" width="300" height="1" uuid="d3333333-3333-3333-3333-333333333352"/><graphicElement><pen lineWidth="0.75" lineColor="#212529"/></graphicElement></line>
+            <line><reportElement x="446" y="98" width="300" height="1" uuid="d3333333-3333-3333-3333-333333333353"/><graphicElement><pen lineWidth="0.75" lineColor="#212529"/></graphicElement></line>
+            <staticText><reportElement x="0" y="102" width="397" height="22" forecolor="#555555" uuid="d3333333-3333-3333-3333-333333333354"/><textElement textAlignment="Center" verticalAlignment="Top"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[Nama Jelas & Stempel Instansi]]></text></staticText>
+            <staticText><reportElement x="397" y="102" width="397" height="22" forecolor="#555555" uuid="d3333333-3333-3333-3333-333333333355"/><textElement textAlignment="Center" verticalAlignment="Top"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[Nama Jelas & Tanda Tangan]]></text></staticText>
+        </band>
+    </summary>
+    <noData>
+        <band height="36" splitType="Stretch">
+            <staticText><reportElement x="0" y="6" width="794" height="24" uuid="d3333333-3333-3333-3333-333333333356"/><textElement textAlignment="Center"><font fontName="SansSerif" size="10"/></textElement><text><![CDATA[Tidak ada data pembayaran.]]></text></staticText>
+        </band>
+    </noData>
+</jasperReport>

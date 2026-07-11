@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_rawatinap" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="794" leftMargin="24" rightMargin="24" topMargin="22" bottomMargin="22" uuid="e4444444-4444-4444-4444-444444444441" whenNoDataType="NoDataSection">
+    <property name="net.sf.jasperreports.awt.ignore.missing.font" value="true"/>
+    <property name="net.sf.jasperreports.export.pdf.size.page.to.content" value="false"/>
+    <style name="hdrFill" mode="Opaque" backcolor="#00577A" forecolor="#FFFFFF" fontName="SansSerif" fontSize="7" isBold="true"/>
+    <style name="cell" forecolor="#212529" fontName="SansSerif" fontSize="7"/>
+    <queryString><![CDATA[SELECT r.id_rawat, r.id_kunjungan, r.id_dokter, r.nama_dokter, r.jabatan, r.biaya_pokok, r.diskon, r.total_biaya, p.nama_pasien FROM tb_rawatinap r LEFT JOIN tb_kunjungan k ON k.id_kunjungan = r.id_kunjungan LEFT JOIN tb_pasien p ON p.id_pasien = k.id_pasien ORDER BY r.id_rawat]]></queryString>
+    <field name="id_rawat" class="java.lang.String"/>
+    <field name="id_kunjungan" class="java.lang.String"/>
+    <field name="id_dokter" class="java.lang.String"/>
+    <field name="nama_dokter" class="java.lang.String"/>
+    <field name="jabatan" class="java.lang.String"/>
+    <field name="biaya_pokok" class="java.lang.Integer"/>
+    <field name="diskon" class="java.lang.Integer"/>
+    <field name="total_biaya" class="java.lang.Integer"/>
+    <field name="nama_pasien" class="java.lang.String"/>
+    <title>
+        <band height="72" splitType="Stretch">
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="0" width="794" height="28" backcolor="#00577A" forecolor="#FFFFFF" uuid="e4444444-4444-4444-4444-444444444442"/>
+                <box><pen lineWidth="0.0"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="12" isBold="true"/></textElement>
+                <text><![CDATA[SISTEM INFORMASI MANAJEMEN RUMAH SAKIT]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="30" width="794" height="18" uuid="e4444444-4444-4444-4444-444444444443"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11" isBold="true"/></textElement>
+                <text><![CDATA[LAPORAN RINGKASAN BIAYA RAWAT INAP]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="52" width="794" height="14" forecolor="#555555" uuid="e4444444-4444-4444-4444-444444444444"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement>
+                <textFieldExpression><![CDATA["Dicetak: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="22" splitType="Stretch">
+            <staticText><reportElement style="hdrFill" x="0" y="0" width="50" height="22" uuid="e4444444-4444-4444-4444-444444444445"/><textElement verticalAlignment="Middle"/><text><![CDATA[ID Rawat]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="50" y="0" width="50" height="22" uuid="e4444444-4444-4444-4444-444444444446"/><textElement verticalAlignment="Middle"/><text><![CDATA[ID Kjgn]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="100" y="0" width="50" height="22" uuid="e4444444-4444-4444-4444-444444444447"/><textElement verticalAlignment="Middle"/><text><![CDATA[ID Dktr]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="150" y="0" width="108" height="22" uuid="e4444444-4444-4444-4444-444444444448"/><textElement verticalAlignment="Middle"/><text><![CDATA[Nama Dokter]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="258" y="0" width="98" height="22" uuid="e4444444-4444-4444-4444-444444444449"/><textElement verticalAlignment="Middle"/><text><![CDATA[Spesialis / Jabatan]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="356" y="0" width="64" height="22" uuid="e4444444-4444-4444-4444-44444444444a"/><textElement verticalAlignment="Middle" textAlignment="Right"/><text><![CDATA[Biaya Pokok]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="420" y="0" width="44" height="22" uuid="e4444444-4444-4444-4444-44444444444b"/><textElement verticalAlignment="Middle" textAlignment="Right"/><text><![CDATA[Diskon]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="464" y="0" width="64" height="22" uuid="e4444444-4444-4444-4444-44444444444c"/><textElement verticalAlignment="Middle" textAlignment="Right"/><text><![CDATA[Total]]></text></staticText>
+            <staticText><reportElement style="hdrFill" x="528" y="0" width="266" height="22" uuid="e4444444-4444-4444-4444-44444444444d"/><textElement verticalAlignment="Middle"/><text><![CDATA[Nama Pasien]]></text></staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20" splitType="Stretch">
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="0" y="0" width="50" height="20" uuid="e4444444-4444-4444-4444-44444444444e"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{id_rawat}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="50" y="0" width="50" height="20" uuid="e4444444-4444-4444-4444-44444444444f"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{id_kunjungan}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement style="cell" x="100" y="0" width="50" height="20" uuid="e4444444-4444-4444-4444-444444444450"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{id_dokter}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement style="cell" x="150" y="0" width="108" height="20" uuid="e4444444-4444-4444-4444-444444444451"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{nama_dokter}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement style="cell" x="258" y="0" width="98" height="20" uuid="e4444444-4444-4444-4444-444444444452"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textFieldExpression><![CDATA[$F{jabatan}]]></textFieldExpression></textField>
+            <textField pattern="#,##0" isBlankWhenNull="true"><reportElement style="cell" x="356" y="0" width="64" height="20" uuid="e4444444-4444-4444-4444-444444444453"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{biaya_pokok}]]></textFieldExpression></textField>
+            <textField pattern="#,##0" isBlankWhenNull="true"><reportElement style="cell" x="420" y="0" width="44" height="20" uuid="e4444444-4444-4444-4444-444444444454"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{diskon}]]></textFieldExpression></textField>
+            <textField pattern="#,##0" isBlankWhenNull="true"><reportElement style="cell" x="464" y="0" width="64" height="20" uuid="e4444444-4444-4444-4444-444444444455"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{total_biaya}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement style="cell" x="528" y="0" width="266" height="20" uuid="e4444444-4444-4444-4444-444444444456"/><box><pen lineWidth="0.25" lineColor="#D0E8F5"/></box><textElement verticalAlignment="Top"/><textFieldExpression><![CDATA[$F{nama_pasien}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="26" splitType="Stretch">
+            <line><reportElement x="0" y="4" width="794" height="1" uuid="e4444444-4444-4444-4444-444444444457"/><graphicElement><pen lineWidth="0.5" lineColor="#00577A"/></graphicElement></line>
+            <textField><reportElement x="0" y="8" width="397" height="14" forecolor="#555555" uuid="e4444444-4444-4444-4444-444444444458"/><textElement verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement><textFieldExpression><![CDATA["Dokumen medis-keuangan internal SIMRS"]]></textFieldExpression></textField>
+            <textField><reportElement x="397" y="8" width="397" height="14" forecolor="#555555" uuid="e4444444-4444-4444-4444-444444444459"/><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement><textFieldExpression><![CDATA["Halaman " + String.valueOf($V{PAGE_NUMBER})]]></textFieldExpression></textField>
+        </band>
+    </pageFooter>
+    <summary>
+        <band height="124" splitType="Prevent">
+            <line><reportElement x="0" y="0" width="794" height="1" uuid="e4444444-4444-4444-4444-444444444463"/><graphicElement><pen lineWidth="0.4" lineColor="#00577A"/></graphicElement></line>
+            <staticText><reportElement x="0" y="20" width="397" height="14" uuid="e4444444-4444-4444-4444-44444444445a"/><textElement><font fontName="SansSerif" size="9" isBold="true"/></textElement><text><![CDATA[Mengetahui,]]></text></staticText>
+            <staticText><reportElement x="397" y="20" width="397" height="14" uuid="e4444444-4444-4444-4444-44444444445b"/><textElement><font fontName="SansSerif" size="9" isBold="true"/></textElement><text><![CDATA[Petugas,]]></text></staticText>
+            <staticText><reportElement x="0" y="36" width="397" height="22" uuid="e4444444-4444-4444-4444-44444444445c"/><textElement textAlignment="Center" verticalAlignment="Top"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[Direktur / Wakil Direktur Medik]]></text></staticText>
+            <staticText><reportElement x="397" y="36" width="397" height="22" uuid="e4444444-4444-4444-4444-44444444445d"/><textElement textAlignment="Center" verticalAlignment="Top"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[Dokter penanggung rawat inap]]></text></staticText>
+            <line><reportElement x="49" y="98" width="300" height="1" uuid="e4444444-4444-4444-4444-44444444445e"/><graphicElement><pen lineWidth="0.75" lineColor="#212529"/></graphicElement></line>
+            <line><reportElement x="446" y="98" width="300" height="1" uuid="e4444444-4444-4444-4444-44444444445f"/><graphicElement><pen lineWidth="0.75" lineColor="#212529"/></graphicElement></line>
+            <staticText><reportElement x="0" y="102" width="397" height="22" forecolor="#555555" uuid="e4444444-4444-4444-4444-444444444460"/><textElement textAlignment="Center" verticalAlignment="Top"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[Nama Jelas & Stempel Instansi]]></text></staticText>
+            <staticText><reportElement x="397" y="102" width="397" height="22" forecolor="#555555" uuid="e4444444-4444-4444-4444-444444444461"/><textElement textAlignment="Center" verticalAlignment="Top"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[Nama Jelas & Tanda Tangan]]></text></staticText>
+        </band>
+    </summary>
+    <noData>
+        <band height="36" splitType="Stretch">
+            <staticText><reportElement x="0" y="6" width="794" height="24" uuid="e4444444-4444-4444-4444-444444444462"/><textElement textAlignment="Center"><font fontName="SansSerif" size="10"/></textElement><text><![CDATA[Tidak ada data rawat inap.]]></text></staticText>
+        </band>
+    </noData>
+</jasperReport>
